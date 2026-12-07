@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView android:id="@+id/welcome" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+        <Button android:id="@+id/sessions" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Сеансы" />
+        <Button android:id="@+id/bookings" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Мои бронирования" />
+        <Button android:id="@+id/movies" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Фильмы" />
+        <Button android:id="@+id/halls" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Залы" />
+        <Button android:id="@+id/statistics" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Статистика" />
+        <Button android:id="@+id/signOut" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Выйти" android:layout_marginTop="24dp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,5 +1,7 @@
 # Cinema Booking: Docker + JavaFX
 
+Android-клиент находится в [android-client](android-client/README.md). Его нужно открывать в Android Studio отдельно от серверного проекта.
+
 ## Запуск
 
 Требуются Docker Desktop (запущен), Docker Compose, JDK 25 для JavaFX-клиента и Maven 3.9+. Docker сам собирает Spring Boot с JDK 26; локальная установка JDK 26 для сервера не нужна.

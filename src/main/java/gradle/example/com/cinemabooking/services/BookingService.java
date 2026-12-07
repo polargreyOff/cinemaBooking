@@ -65,17 +65,11 @@ public class BookingService {
 
         return bookingMapper.toBookingResponse(booking, session, seat);
     }
-
-
-
     @Transactional(readOnly = true)
     public List<BookingResponse> getMyBookings() {
         UserResponse user = getCurrentUser();
 
-        return bookingRepository.findAllByUserIdOrderByBookingTimeDesc(user.getId())
-            .stream()
-            .map(this::toResponse)
-            .toList();
+        return bookingRepository.findBookingResponsesByUserId(user.getId());
     }
 
     @Transactional(readOnly = true)
@@ -90,7 +84,8 @@ public class BookingService {
             throw new BookingAccessDeniedException();
         }
 
-        return toResponse(booking);
+        return bookingRepository.findBookingResponseById(id)
+                .orElseThrow(() -> new BookingNotFoundException(id));
     }
 
     @Transactional
@@ -102,12 +97,6 @@ public class BookingService {
         SessionResponse session = movieSessionService.getById(booking.getSessionId());
         bookingValidationService.validateDeleteBooking(user, booking, session);
         bookingRepository.deleteById(bookingId);
-    }
-
-    private BookingResponse toResponse(Booking booking) {
-        SessionResponse session = movieSessionService.getById(booking.getSessionId());
-        SeatResponse seat = seatService.getById(booking.getSeatId());
-        return bookingMapper.toBookingResponse(booking, session, seat);
     }
 
     private UserResponse getCurrentUser() {

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp">
+    <TextView android:id="@+id/title" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+    <EditText android:id="@+id/search" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Поиск по названию" android:singleLine="true" />
+    <EditText android:id="@+id/date" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Дата: ГГГГ-ММ-ДД (необязательно)"
+        android:singleLine="true" />
+    <Spinner android:id="@+id/sort" android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+    <Button android:id="@+id/apply" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Найти" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipe"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="6dp" />
+    <LinearLayout android:id="@+id/paging" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/previous" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="wrap_content" android:text="Назад" />
+        <Button android:id="@+id/next" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="wrap_content" android:text="Далее" />
+    </LinearLayout>
+    <Button android:id="@+id/add" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Добавить" />
+    <Button android:id="@+id/export" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Экспорт CSV"
+        android:visibility="gone" />
+</LinearLayout>

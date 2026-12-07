@@ -28,7 +28,7 @@ public class MovieController implements MoviesApi {
     public ResponseEntity<List<MovieResponse>> getMovies() {
         List<MovieResponse> response = movieService.getAll()
                 .stream()
-                .map(MovieMapper::toMovieResponse)
+                .map((movie) -> MovieMapper.toMovieResponse(movie))
                 .toList();
 
         return ResponseEntity.ok(response);
