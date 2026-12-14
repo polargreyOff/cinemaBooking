@@ -12,6 +12,10 @@ public class HallsActivity extends ListScreen {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (!app().isAdmin()) {
+            finish();
+            return;
+        }
         title("Залы");
         hideFilters();
         hidePaging();

@@ -14,8 +14,13 @@ public class MainActivity extends BaseActivity {
         welcome.setText(app().user() == null ? "Каталог кинотеатра" : "Здравствуйте, " + app().user().name);
         open(R.id.sessions, SessionsActivity.class);
         open(R.id.movies, MoviesActivity.class);
-        open(R.id.halls, HallsActivity.class);
-        open(R.id.statistics, StatisticsActivity.class);
+        if (app().isAdmin()) {
+            open(R.id.halls, HallsActivity.class);
+            open(R.id.statistics, StatisticsActivity.class);
+        } else {
+            findViewById(R.id.halls).setVisibility(View.GONE);
+            findViewById(R.id.statistics).setVisibility(View.GONE);
+        }
         findViewById(R.id.bookings).setVisibility(app().user() == null ? View.GONE : View.VISIBLE);
         open(R.id.bookings, BookingsActivity.class);
         findViewById(R.id.signOut).setOnClickListener(view -> logout());

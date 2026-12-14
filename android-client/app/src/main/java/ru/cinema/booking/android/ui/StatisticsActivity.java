@@ -13,6 +13,10 @@ import ru.cinema.booking.android.net.ApiResult;
 public class StatisticsActivity extends BaseActivity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (!app().isAdmin()) {
+            finish();
+            return;
+        }
         TextView output = new TextView(this);
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         output.setPadding(pad, pad, pad, pad);

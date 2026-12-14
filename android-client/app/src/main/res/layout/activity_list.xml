@@ -7,9 +7,14 @@
         android:layout_marginBottom="8dp" />
     <EditText android:id="@+id/search" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:hint="Поиск по названию" android:singleLine="true" />
-    <EditText android:id="@+id/date" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:hint="Дата: ГГГГ-ММ-ДД (необязательно)"
-        android:singleLine="true" />
+    <LinearLayout android:id="@+id/dateFilter" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone">
+        <Button android:id="@+id/date" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:textAllCaps="false" android:text="Выбрать дату" />
+        <Button android:id="@+id/clearDate" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textAllCaps="false" android:text="Сбросить"
+            android:visibility="gone" />
+    </LinearLayout>
     <Spinner android:id="@+id/sort" android:layout_width="match_parent"
         android:layout_height="wrap_content" />
     <Button android:id="@+id/apply" android:layout_width="match_parent"

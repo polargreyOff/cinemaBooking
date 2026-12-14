@@ -15,7 +15,6 @@ public abstract class ListScreen extends BaseActivity {
     protected SwipeRefreshLayout swipe;
     protected TextView status;
     protected EditText search;
-    protected EditText date;
     protected Spinner sort;
 
     @Override protected void onCreate(Bundle state) {
@@ -27,7 +26,6 @@ public abstract class ListScreen extends BaseActivity {
         swipe.setOnRefreshListener(this::reload);
         status = findViewById(R.id.status);
         search = findViewById(R.id.search);
-        date = findViewById(R.id.date);
         sort = findViewById(R.id.sort);
         findViewById(R.id.apply).setOnClickListener(view -> reload());
     }
@@ -35,7 +33,6 @@ public abstract class ListScreen extends BaseActivity {
     protected void title(String value) { ((TextView) findViewById(R.id.title)).setText(value); }
     protected void hideFilters() {
         search.setVisibility(View.GONE);
-        date.setVisibility(View.GONE);
         sort.setVisibility(View.GONE);
         findViewById(R.id.apply).setVisibility(View.GONE);
     }

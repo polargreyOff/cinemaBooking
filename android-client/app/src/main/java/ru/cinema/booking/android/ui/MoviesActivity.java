@@ -41,7 +41,6 @@ public class MoviesActivity extends ListScreen {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         title("Фильмы");
-        date.setVisibility(View.GONE);
         sort.setVisibility(View.GONE);
         hidePaging();
         adapter = new ItemAdapter<>(movie -> movie.title + " · " + movie.duration + " мин · "

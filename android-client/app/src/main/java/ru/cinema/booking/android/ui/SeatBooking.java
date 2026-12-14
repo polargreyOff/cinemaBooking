@@ -1,9 +1,12 @@
 package ru.cinema.booking.android.ui;
 
 import android.app.AlertDialog;
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 import java.util.List;
 import java.util.Map;
+import ru.cinema.booking.android.R;
 import ru.cinema.booking.android.model.SeatOption;
 import ru.cinema.booking.android.model.Session;
 
@@ -21,32 +24,58 @@ public class SeatBooking {
     public void open() {
         screen.request(screen.app().client().api().seats(session.id), (seats, error) -> {
             if (error != null) { screen.message(error); return; }
-            List<SeatOption> free = new ArrayList<>();
-            for (SeatOption seat : seats) if (seat.available) free.add(seat);
-            if (free.isEmpty()) {
-                new AlertDialog.Builder(screen).setMessage("Свободных мест нет")
+            if (seats.isEmpty()) {
+                new AlertDialog.Builder(screen).setMessage("В этом зале пока нет мест")
                         .setPositiveButton("Понятно", null).show();
                 return;
             }
-            String[] labels = free.stream().map(SeatOption::toString).toArray(String[]::new);
-            new AlertDialog.Builder(screen).setTitle("Выберите место")
-                    .setItems(labels, (dialog, index) -> confirm(free.get(index))).show();
+            showSeatMap(seats);
         });
     }
 
-    private void confirm(SeatOption seat) {
-        new AlertDialog.Builder(screen).setMessage(session.movie.title + "\n" + seat + "\n"
-                        + session.price + " ₽")
+    private void showSeatMap(List<SeatOption> seats) {
+        var view = screen.getLayoutInflater().inflate(R.layout.dialog_seats, null);
+        TextView selection = view.findViewById(R.id.seatSelection);
+        long available = seats.stream().filter(seat -> seat.available).count();
+        selection.setText(available == 0 ? "Свободных мест нет" : "Свободно мест: " + available);
+
+        AlertDialog dialog = new AlertDialog.Builder(screen)
+                .setTitle("Выберите место")
+                .setView(view)
                 .setNegativeButton("Отмена", null)
-                .setPositiveButton("Забронировать", (dialog, which) -> screen.request(
-                        screen.app().client().api().book(Map.of("sessionId", session.id,
-                                "seatId", seat.id)), (booking, error) -> {
-                            if (error != null) screen.message(error);
-                            else {
-                                new AlertDialog.Builder(screen).setMessage("Место забронировано")
-                                        .setPositiveButton("Хорошо", null).show();
-                                afterBooking.run();
-                            }
-                        })).show();
+                .setPositiveButton("Забронировать", null)
+                .create();
+        dialog.show();
+        Button submit = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        submit.setEnabled(false);
+
+        new SeatMap(view.findViewById(R.id.seatGrid)).show(seats, seat -> {
+            selection.setText(seat + " · " + session.price + " ₽");
+            submit.setEnabled(true);
+            submit.setOnClickListener(button -> book(dialog, seat, selection));
+        });
+    }
+
+    private void book(AlertDialog dialog, SeatOption seat, TextView selection) {
+        Button submit = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        Button cancel = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+        dialog.findViewById(R.id.seatGrid).setVisibility(View.INVISIBLE);
+        submit.setEnabled(false);
+        cancel.setEnabled(false);
+        dialog.setCancelable(false);
+        selection.setText("Место " + seat.seatNumber + ", ряд " + seat.rowNumber + " · бронируем…");
+        screen.request(screen.app().client().api().book(Map.of("sessionId", session.id,
+                "seatId", seat.id)), (booking, error) -> {
+            dialog.dismiss();
+            if (error != null) {
+                screen.message(error);
+                open();
+                return;
+            }
+            new AlertDialog.Builder(screen).setTitle("Место забронировано")
+                    .setMessage(session.movie.title + "\n" + seat + " · " + session.price + " ₽")
+                    .setPositiveButton("Хорошо", null).show();
+            afterBooking.run();
+        });
     }
 }
